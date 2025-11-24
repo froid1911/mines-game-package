@@ -1,0 +1,27 @@
+{
+    "name": "",
+    "description": "",
+    "category": "",
+    "publisher": {
+        "name": "",
+        "url": ""
+    },
+    "documentModels": [
+        {
+            "id": "powerhouse/minesweeper",
+            "name": "Minesweeper"
+        }
+    ],
+    "editors": [
+        {
+            "id": "minesweeper",
+            "name": "Minesweeper",
+            "documentTypes": [
+                "powerhouse/minesweeper"
+            ]
+        }
+    ],
+    "apps": [],
+    "subgraphs": [],
+    "importScripts": []
+}

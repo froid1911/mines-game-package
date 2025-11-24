@@ -1,0 +1,81 @@
+scalar Amount_Tokens
+scalar EthereumAddress
+scalar Amount_Percentage
+scalar EmailAddress
+scalar Date
+scalar DateTime
+scalar URL
+scalar Amount_Money
+scalar OLabel
+scalar Currency
+scalar PHID
+scalar OID
+scalar Amount_Fiat
+scalar Amount_Currency
+scalar Amount_Crypto
+scalar Amount
+scalar Upload
+type Cell {
+    id: OID!
+    row: Int!
+    col: Int!
+    hasMine: Boolean!
+    isRevealed: Boolean!
+    isFlagged: Boolean!
+    adjacentMines: Int!
+}
+
+type MinesweeperState {
+    gridWidth: Int!
+    gridHeight: Int!
+    mineCount: Int!
+    cells: [Cell!]!
+    gameStatus: String!
+    startTime: DateTime
+    endTime: DateTime
+    flagsPlaced: Int!
+}
+
+
+
+# Game
+
+input NewGameInput {
+    gridWidth: Int!
+    gridHeight: Int!
+    mineCount: Int!
+    cells: [CellInput!]!
+    startTime: DateTime!
+}
+
+input CellInput {
+    id: OID!
+    row: Int!
+    col: Int!
+    hasMine: Boolean!
+    isRevealed: Boolean!
+    isFlagged: Boolean!
+    adjacentMines: Int!
+}
+
+input RevealCellInput {
+    cellId: OID!
+    revealedCells: [RevealedCellInput!]!
+    newGameStatus: String!
+    endTime: DateTime
+}
+
+input RevealedCellInput {
+    id: OID!
+    isRevealed: Boolean!
+}
+
+input ToggleFlagInput {
+    cellId: OID!
+    isFlagged: Boolean!
+    flagsPlaced: Int!
+}
+
+input ResetGameInput {
+    startTime: DateTime!
+}
